@@ -1,0 +1,54 @@
+@startuml
+' Reference: https://plantuml.com/class-diagram
+
+' ===== Interface =====
+interface Interface {
+}
+
+' ===== Abstract Class =====
+abstract class AbstractClass {
+}
+
+' ===== Normal Class with Visibility, Static, and Abstract Members =====
+class Class {
+    + publicField: String
+    - privateField: int
+    # protectedField: Date
+    + {static} staticField: String
+    + Constructor(int param1)
+    + normalMethod(int param1, String param2): void
+    + {abstract} abstractMethod(): int
+    + {static} staticMethod(int param1, String param2): String
+}
+
+' ===== Generalization (Inheritance) =====
+abstract class ParentClassA
+class SubClassB
+ParentClassA <|-- SubClassB
+
+' ===== Realization (Implements Interface) =====
+interface InterfaceC
+class ImplementationClassD
+InterfaceC <|.. ImplementationClassD
+
+' ===== Dependency =====
+class DependentClassE
+class DependencyClassF
+DependentClassE ..> DependencyClassF
+
+' ===== General Association =====
+class GeneralAssociationClassG
+class AssociatedClassH
+GeneralAssociationClassG --> AssociatedClassH
+
+' ===== Aggregation =====
+class WholeClassI
+class IndependentPartClassJ
+WholeClassI o--> IndependentPartClassJ
+
+' ===== Composition =====
+class WholeClassK
+class DependentPartClassL
+WholeClassK *--> DependentPartClassL
+
+@enduml
